@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(49, 53, 60, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(132, 147, 150, 0.15);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#adcbda",
+                      "tertiary": "#d6f1ff",
+                      "on-error": "#690005",
+                      "tertiary-container": "#b7d5e5",
+                      "surface-dim": "#10141a",
+                      "on-primary-fixed-variant": "#004f58",
+                      "surface-container-highest": "#31353c",
+                      "surface-container-low": "#181c22",
+                      "on-tertiary-fixed-variant": "#2e4b57",
+                      "surface-container-high": "#262a31",
+                      "on-primary-fixed": "#001f24",
+                      "on-tertiary": "#163440",
+                      "secondary-container": "#343d96",
+                      "outline": "#849396",
+                      "on-background": "#dfe2eb",
+                      "on-tertiary-container": "#405d6a",
+                      "on-surface-variant": "#bac9cc",
+                      "on-tertiary-fixed": "#001f2a",
+                      "on-surface": "#dfe2eb",
+                      "primary-fixed-dim": "#00daf3",
+                      "background": "#10141a",
+                      "secondary-fixed-dim": "#bdc2ff",
+                      "inverse-surface": "#dfe2eb",
+                      "inverse-primary": "#006875",
+                      "tertiary-fixed": "#c9e7f7",
+                      "surface-container-lowest": "#0a0e14",
+                      "on-secondary-fixed-variant": "#343d96",
+                      "surface-container": "#1c2026",
+                      "error-container": "#93000a",
+                      "primary": "#c3f5ff",
+                      "inverse-on-surface": "#2d3137",
+                      "error": "#ffb4ab",
+                      "on-secondary": "#1b247f",
+                      "surface-bright": "#353940",
+                      "primary-container": "#00e5ff",
+                      "secondary": "#bdc2ff",
+                      "on-primary-container": "#00626e",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#31353c",
+                      "on-secondary-fixed": "#000767",
+                      "surface": "#10141a",
+                      "on-secondary-container": "#a8afff",
+                      "surface-tint": "#00daf3",
+                      "outline-variant": "#3b494c",
+                      "secondary-fixed": "#e0e0ff",
+                      "on-primary": "#00363d",
+                      "primary-fixed": "#9cf0ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "display": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#10141a]/80 backdrop-blur-xl transition-all duration-300">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#c3f5ff]" data-icon="insights">insights</span>
+<h1 class="text-xl font-bold tracking-tighter text-[#c3f5ff] font-headline">Алгоритмический Архитектор</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-['Manrope'] tracking-tight">
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300" href="#">Главная</a>
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300" href="#">Прогноз</a>
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300" href="#">Аналитика</a>
+<a class="text-[#c3f5ff] font-semibold border-b-2 border-[#c3f5ff] pb-1 transition-colors duration-300" href="#">О нас</a>
+</nav>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-label text-xs tracking-widest uppercase ghost-border">Интеллектуальная Эволюция</span>
+<h2 class="text-6xl md:text-8xl font-extrabold font-display leading-[0.9] tracking-tighter text-on-surface">
+                        Видим <span class="text-primary">будущее</span> в каждом квадратном метре.
+                    </h2>
+<p class="text-xl text-on-surface-variant max-w-lg leading-relaxed">
+                        Мы объединили глубокое обучение нейросетей с многовековым опытом архитектуры, чтобы создать систему, которая предсказывает ценность недвижимости с точностью до 98.4%.
+                    </p>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/20 blur-3xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
+<img alt="Future Tech Architecture" class="relative rounded-xl w-full h-[500px] object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-700" data-alt="A futuristic laboratory environment with large holographic screens displaying complex architectural blueprints and blue glowing data streams. The room is dark with sleek, metallic surfaces reflecting a cool cyan and electric blue light. A professional workspace atmosphere that conveys high-technology and precision intelligence in property analytics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzKoiznkOTXeTsIsDiRokSO2w23aAVrjYjwO89B8Vg4FGaO_80IN-5YLm1UDlsiglFcfEbIoUqVQdEuvf2gh9wbcpzTeLjcYiqXphHkSBlI3AEuMv534aI3GNPOx10lT8iL-_M8KDcG_rIRxa8aBfWVCZJTSoircKT040NcYzrrpBIuAql5i2kwekP0Q1tdQVxCbRs75HTT4YkbFY-N7p98HQpSQWwbB_PWPyA_MYwOUoRDw44vXbSJNhugh5vRFOgDaurrcboHes"/>
+</div>
+</div>
+</section>
+<!-- Algorithm Section (Bento Grid) -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="mb-16">
+<h3 class="text-4xl font-bold font-display tracking-tight mb-4">Наш Алгоритм</h3>
+<div class="h-1 w-24 bg-primary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="md:col-span-2 bg-surface-container-low p-10 rounded-xl ghost-border flex flex-col justify-between hover:bg-surface-container transition-colors">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="neurology">neurology</span>
+<h4 class="text-3xl font-bold font-display mb-4">Нейронная аппроксимация трендов</h4>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-xl">
+                            Наша модель анализирует более 400 переменных одновременно — от климатических изменений до социокультурных сдвигов, выявляя скрытые закономерности роста стоимости.
+                        </p>
+</div>
+<div class="mt-12 flex gap-4 overflow-hidden">
+<div class="bg-primary/5 px-4 py-2 rounded-lg text-primary text-sm font-label uppercase tracking-widest">Big Data Analysis</div>
+<div class="bg-primary/5 px-4 py-2 rounded-lg text-primary text-sm font-label uppercase tracking-widest">Deep Learning</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-highest p-8 rounded-xl ghost-border flex flex-col items-start hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-secondary text-4xl mb-6" data-icon="timeline">timeline</span>
+<h4 class="text-2xl font-bold font-display mb-4">Прогноз на 15 лет</h4>
+<p class="text-on-surface-variant">Уникальная система экстраполяции данных позволяет заглядывать за горизонт планирования стандартных банковских инструментов.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-high p-8 rounded-xl ghost-border flex flex-col items-start hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" data-icon="location_automation">location_automation</span>
+<h4 class="text-2xl font-bold font-display mb-4">Гео-семантика</h4>
+<p class="text-on-surface-variant">Мы учитываем "дух места", оцифровывая градостроительный контекст и его влияние на психологический комфорт жителей.</p>
+</div>
+<!-- Card 4 -->
+<div class="md:col-span-2 glass-card p-10 rounded-xl ghost-border relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="text-3xl font-bold font-display mb-4">Квантовая точность в каждой оценке</h4>
+<p class="text-on-surface-variant text-lg max-w-lg">Используя алгоритмы стохастического моделирования, мы минимизируем риски рыночной волатильности для инвесторов.</p>
+</div>
+<div class="absolute right-0 bottom-0 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[200px]" data-icon="grid_view">grid_view</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Team Section -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<h3 class="text-4xl font-bold font-display tracking-tight mb-4">Архитекторы смыслов</h3>
+<p class="text-on-surface-variant max-w-md">Команда экспертов, объединивших математику и девелопмент для создания будущего.</p>
+</div>
+<div class="hidden md:block h-[1px] flex-grow mx-12 bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Member 1 -->
+<div class="space-y-4 group">
+<div class="aspect-[3/4] overflow-hidden rounded-xl">
+<img alt="Team Lead" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="A professional portrait of a senior tech executive with a serious expression, wearing a minimalist black turtleneck. The lighting is cinematic and dramatic with strong shadows, set against a dark, moody background with subtle atmospheric dust particles and soft blue backlighting that emphasizes the sharp contours of his face and professional demeanor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjvkOQBJ01Gv67CY0sXrBCkfkmni3SAKfpUcIybV2SSvvDMhv2DSq_6grCUUN_8z5CQOakehdk_dQJ7QCn7oRikPacHZWsGrf5rItVKKyPpI4uSJbs_ce5Gsg52JpcsS4DEhmiN7oMz8MHp9kCROMp1ZMNl-BVTIoJSw-mLrq7CL1rOIvPrUSy-X7qL1TuNuFkXAybnUVMEhrVhjGXv7t7K8Zpgvi1tCSL5vQZkEE0JBOiLiNTsgE2ysP9z82cJ_JBJHHb-ZStaaw"/>
+</div>
+<div>
+<h5 class="text-xl font-bold font-headline">Александр Волков</h5>
+<p class="text-primary font-label text-xs uppercase tracking-widest">Chief Data Scientist</p>
+</div>
+</div>
+<!-- Member 2 -->
+<div class="space-y-4 group">
+<div class="aspect-[3/4] overflow-hidden rounded-xl">
+<img alt="Lead Architect" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="A close-up portrait of a female technology lead with a confident, visionary look. She is dressed in a dark architectural blazer, with her features illuminated by high-contrast side lighting in cool tones. The aesthetic is ultra-modern, editorial style with a blurred background of a high-tech control center and glass elements reflecting digital information." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVynzuCnS64dz7YK-hDYg8knsdJLJ6clF_R7Y0sOtZx83UxWys86rOoPHde7Q7MCm5eZeIS5UzY0iUdRP3OQtXr5ODOF9bZaoMI2BjIrR7hKptqm1f7MMR9Olu5A2e54D7JsB-5FqcoFiuF42puvDBEZsp2QZZt0TFC1t9X8UpivN4hsz-kz-WJIVm0sePd5jttZ9-QwGB_6xxLU1PBA20mPAPI4NyxEJNjixdk5b3ayPps_ElpU1yALxNAXA6y0BznnGuhm338U8"/>
+</div>
+<div>
+<h5 class="text-xl font-bold font-headline">Елена Кравченко</h5>
+<p class="text-primary font-label text-xs uppercase tracking-widest">Lead AI Architect</p>
+</div>
+</div>
+<!-- Member 3 -->
+<div class="space-y-4 group">
+<div class="aspect-[3/4] overflow-hidden rounded-xl">
+<img alt="Product Manager" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="A medium shot of a male creative director in a dark navy suit against a deep slate background. The image has a clean, professional aesthetic with soft light illuminating his features, conveying a sense of expertise and reliability. The visual style is premium and editorial, emphasizing textures and sophisticated dark tones consistent with a luxury tech brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf7XrBkPxkMe0cHPanf9tf6Sehi9RmKiXV6XauT5PXtXu-v-_FITR6nuwAgxWMwnyG4jFAj7yibcL0jm9APzsV_tvMc-RzN_DScpdvm5LU3gSih5qwWZMKkfTJnkntIqDDUVAFC--GE2N8jAsO7GQGyeCUBEV2L8dtAVe5_Hz7uEJIXVJlPdgzIahUMOrOjikfFkQSp3uzRJJrVZdeE8VDkTP3aWr2UU-xVtzC7eaNyCCGAyAA_7SGzeXXiofBDDAIPYVOuqBQzJk"/>
+</div>
+<div>
+<h5 class="text-xl font-bold font-headline">Марк Самойлов</h5>
+<p class="text-primary font-label text-xs uppercase tracking-widest">Product Visionary</p>
+</div>
+</div>
+<!-- Member 4 -->
+<div class="space-y-4 group">
+<div class="aspect-[3/4] overflow-hidden rounded-xl">
+<img alt="UX Director" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="An elegant portrait of a woman in her late 30s, looking directly at the camera with an intelligent and calm gaze. She wears dark, professional attire. The lighting is soft but directed, highlighting the facial features against a very dark, nearly black background. The overall mood is sophisticated, technical, and high-end, fitting for an industry leader in AI analytics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqtVSgWl36Q6VCG4FatmtSTyWEVIt_PGz1Z1tvfqBgVm3_EzmCMhbVhj6ol9LkWYCffcDpkRqCVEHZ5Vwbgbs5b0M9LJp1fLasIDIgGIo2JPGMsqb_jR26l5iXL6KxlvA6EgS5mDeYWxm3_TOKZgDfxjmfh5hVdeYidGHPQgnhLVUi_hsChF8LPezw7bZ53USjfwCwLSd5RQm-9k5SrDPzJNkH00vLeshg3-firbFVNHBEvRhi5Ov74D83iYoBWJni8qkcwtwYK0Q"/>
+</div>
+<div>
+<h5 class="text-xl font-bold font-headline">София Гросс</h5>
+<p class="text-primary font-label text-xs uppercase tracking-widest">Head of UX Intelligence</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="grid lg:grid-cols-2 gap-20 bg-surface-container-low rounded-3xl p-12 ghost-border">
+<div class="space-y-10">
+<div>
+<h3 class="text-4xl font-bold font-display mb-6">Свяжитесь с разумом системы</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed">Готовы интегрировать ИИ в вашу стратегию недвижимости? Мы ответим на любые технические вопросы.</p>
+</div>
+<div class="space-y-8">
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<h6 class="font-bold text-on-surface mb-1">Офис Инноваций</h6>
+<p class="text-on-surface-variant">Москва-Сити, башня «Федерация», эт. 78</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined">alternate_email</span>
+</div>
+<div>
+<h6 class="font-bold text-on-surface mb-1">Прямой канал</h6>
+<p class="text-on-surface-variant">intelligence@architect.ai</p>
+</div>
+</div>
+</div>
+<div class="pt-8">
+<img alt="Our Office" class="rounded-2xl h-48 w-full object-cover brightness-50" data-alt="A panoramic view of a high-end corporate office interior at night, overlooking a glowing city skyline through massive floor-to-ceiling windows. The interior features minimalist furniture, dark marble floors, and soft blue ambient lighting. The scene is calm, professional, and reflects a premium global headquarters for a leading AI research firm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdlWUtUygyB9PedjKFIgEowi3EZgourgq7vaZrC7mcggiwv2EIm50YYLSMcrjGiaTQIaKlI1suiCda_5M02rSVjQRHmcTkNANaK63W9mEO9wElP51wT4ZHaFKLuVSYFXm8nJltXkSL9UTCWYeDFYKIAlgLV6_5zYhMvIx_HsdO_6xoB-KXkUxeiix9pp3EvruePS8P6dCYiROSvIeGWW1rw4BVpRCYrolyu7GoIN9LEnQwnyZVt6JtaIt5b-uyZpPFiGE_unZDdGU"/>
+</div>
+</div>
+<div class="bg-surface-container p-10 rounded-2xl">
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Имя</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline-variant transition-all" placeholder="Введите ваше имя" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Email</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline-variant transition-all" placeholder="example@mail.ru" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Ваш запрос</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline-variant transition-all" placeholder="Опишите ваши задачи или вопросы" rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-fixed-dim text-on-primary-fixed font-bold rounded-lg hover:shadow-[0_0_20px_rgba(0,218,243,0.3)] transition-all" type="submit">
+                            Запросить консультацию
+                        </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 mt-20 bg-[#0a0e14] border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start">
+<div class="mb-8 md:mb-0">
+<div class="text-lg font-bold text-[#c3f5ff] mb-4 font-headline">Алгоритмический Архитектор</div>
+<p class="font-['Inter'] text-sm text-slate-500 max-w-xs">
+                    © 2024 Алгоритмический Архитектор. Искусственный интеллект для недвижимости.
+                </p>
+</div>
+<div class="flex flex-col md:flex-row gap-8 md:gap-16">
+<div class="flex flex-col gap-4">
+<span class="text-white font-bold font-label text-xs uppercase tracking-widest">Продукт</span>
+<a class="text-slate-500 hover:text-white transition-colors text-sm" href="#">Прогноз цен</a>
+<a class="text-slate-500 hover:text-white transition-colors text-sm" href="#">Анализ рынков</a>
+<a class="text-slate-500 hover:text-white transition-colors text-sm" href="#">Для девелоперов</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-white font-bold font-label text-xs uppercase tracking-widest">Компания</span>
+<a class="text-[#c3f5ff] text-sm" href="#">О нас</a>
+<a class="text-slate-500 hover:text-white transition-colors text-sm" href="#">Команда</a>
+<a class="text-slate-500 hover:text-white transition-colors text-sm" href="#">Карьера</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-white font-bold font-label text-xs uppercase tracking-widest">Право</span>
+<a class="text-slate-500 hover:text-white transition-colors text-sm" href="#">Конфиденциальность</a>
+<a class="text-slate-500 hover:text-white transition-colors text-sm" href="#">Условия использования</a>
+<a class="text-slate-500 hover:text-white transition-colors text-sm" href="#">API для бизнеса</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 md:hidden bg-[#0a0e14]/90 backdrop-blur-lg rounded-t-3xl z-50 border-t border-white/10 shadow-[0_-8px_30px_rgb(0,0,0,0.12)]">
+<a class="flex flex-col items-center justify-center text-slate-500 p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Главная</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Прогноз</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 p-2" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Аналитика</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#c3f5ff] bg-[#c3f5ff]/10 rounded-xl p-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">О нас</span>
+</a>
+</nav>
+</body></html>

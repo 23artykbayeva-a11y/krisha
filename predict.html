@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Алгоритмический Архитектор | Прогноз</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#adcbda",
+                        "tertiary": "#d6f1ff",
+                        "on-error": "#690005",
+                        "tertiary-container": "#b7d5e5",
+                        "surface-dim": "#10141a",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface-container-highest": "#31353c",
+                        "surface-container-low": "#181c22",
+                        "on-tertiary-fixed-variant": "#2e4b57",
+                        "surface-container-high": "#262a31",
+                        "on-primary-fixed": "#001f24",
+                        "on-tertiary": "#163440",
+                        "secondary-container": "#343d96",
+                        "outline": "#849396",
+                        "on-background": "#dfe2eb",
+                        "on-tertiary-container": "#405d6a",
+                        "on-surface-variant": "#bac9cc",
+                        "on-tertiary-fixed": "#001f2a",
+                        "on-background": "#dfe2eb",
+                        "primary-fixed-dim": "#00daf3",
+                        "background": "#10141a",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "inverse-surface": "#dfe2eb",
+                        "inverse-primary": "#006875",
+                        "tertiary-fixed": "#c9e7f7",
+                        "surface-container-lowest": "#0a0e14",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "surface-container": "#1c2026",
+                        "error-container": "#93000a",
+                        "primary": "#c3f5ff",
+                        "inverse-on-surface": "#2d3137",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#1b247f",
+                        "surface-bright": "#353940",
+                        "primary-container": "#00e5ff",
+                        "secondary": "#bdc2ff",
+                        "on-primary-container": "#00626e",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#31353c",
+                        "on-secondary-fixed": "#000767",
+                        "surface": "#10141a",
+                        "on-secondary-container": "#a8afff",
+                        "surface-tint": "#00daf3",
+                        "outline-variant": "#3b494c",
+                        "secondary-fixed": "#e0e0ff",
+                        "on-primary": "#00363d",
+                        "primary-fixed": "#9cf0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "display": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0e14; }
+        ::-webkit-scrollbar-thumb { background: #31353c; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c3f5ff; }
+        .glass-panel {
+            background: rgba(49, 53, 60, 0.2);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#10141a]/80 backdrop-blur-xl">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#c3f5ff]">insights</span>
+<span class="text-xl font-bold tracking-tighter text-[#c3f5ff] font-headline">Алгоритмический Архитектор</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300 font-headline" href="#">Главная</a>
+<a class="text-[#c3f5ff] font-semibold border-b-2 border-[#c3f5ff] pb-1 font-headline" href="#">Прогноз</a>
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300 font-headline" href="#">Аналитика</a>
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300 font-headline" href="#">О нас</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-primary transition-all">search</button>
+<button class="bg-primary text-on-primary px-5 py-2 rounded-full font-headline font-bold text-sm hover:opacity-90 active:scale-95 transition-all">Личный кабинет</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 px-6 max-w-7xl mx-auto min-h-screen">
+<!-- Dashboard Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Side: Input Forms -->
+<div class="lg:col-span-5 space-y-6">
+<div class="space-y-2">
+<h1 class="text-4xl font-extrabold tracking-tight font-headline text-on-surface">Параметры прогноза</h1>
+<p class="text-slate-400 text-sm">Введите данные объекта недвижимости для инициации нейросетевого анализа стоимости.</p>
+</div>
+<div class="bg-surface-container-low rounded-3xl p-8 space-y-8 glass-panel relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -mr-16 -mt-16"></div>
+<!-- Address Input -->
+<div class="space-y-3">
+<label class="text-xs uppercase tracking-widest font-bold text-slate-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                            Локация объекта
+                        </label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border-none rounded-2xl py-4 px-5 text-on-surface placeholder:text-slate-600 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Москва, ул. Пресненская набережная, 12" type="text"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<span class="material-symbols-outlined text-slate-600">map</span>
+</div>
+</div>
+</div>
+<!-- Area Slider -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-xs uppercase tracking-widest font-bold text-slate-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">square_foot</span>
+                                Площадь (м²)
+                            </label>
+<span class="text-primary font-headline text-2xl font-bold tracking-tighter">75.5</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" max="500" min="10" type="range" value="75"/>
+<div class="flex justify-between text-[10px] text-slate-600 font-mono">
+<span>10 M²</span>
+<span>250 M²</span>
+<span>500 M²</span>
+</div>
+</div>
+<!-- Room Toggles -->
+<div class="space-y-3">
+<label class="text-xs uppercase tracking-widest font-bold text-slate-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">bed</span>
+                            Количество комнат
+                        </label>
+<div class="grid grid-cols-5 gap-2">
+<button class="py-3 rounded-xl bg-surface-container-lowest text-slate-400 hover:bg-surface-container-high transition-colors font-bold">С</button>
+<button class="py-3 rounded-xl bg-surface-container-lowest text-slate-400 hover:bg-surface-container-high transition-colors font-bold">1</button>
+<button class="py-3 rounded-xl bg-primary/20 text-primary border border-primary/30 font-bold">2</button>
+<button class="py-3 rounded-xl bg-surface-container-lowest text-slate-400 hover:bg-surface-container-high transition-colors font-bold">3</button>
+<button class="py-3 rounded-xl bg-surface-container-lowest text-slate-400 hover:bg-surface-container-high transition-colors font-bold">4+</button>
+</div>
+</div>
+<!-- Calculate Button -->
+<button class="w-full bg-gradient-to-r from-primary to-[#00e5ff] text-on-primary-fixed py-5 rounded-2xl font-headline font-extrabold text-lg flex items-center justify-center gap-3 shadow-[0_10px_40px_rgba(0,218,243,0.2)] hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">auto_graph</span>
+                        Рассчитать прогноз
+                    </button>
+</div>
+<!-- Secondary Info Card -->
+<div class="bg-surface-container-low/50 rounded-3xl p-6 border border-white/5 flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Точность модели: 98.4%</p>
+<p class="text-xs text-slate-500">Алгоритм обучен на базе 2.4 млн сделок в 2024 году.</p>
+</div>
+</div>
+</div>
+<!-- Right Side: IDE-style Container -->
+<div class="lg:col-span-7 h-full">
+<div class="bg-[#0d1117] rounded-3xl overflow-hidden shadow-2xl border border-white/5 flex flex-col h-full min-h-[600px]">
+<!-- IDE Header -->
+<div class="bg-[#161b22] px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+<div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+<div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-[#0d1117] rounded-md border border-white/5">
+<span class="material-symbols-outlined text-[14px] text-primary">terminal</span>
+<span class="text-xs font-mono text-slate-400">predict_market_v4.py</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</div>
+</div>
+<!-- IDE Body -->
+<div class="p-8 font-mono text-sm leading-relaxed overflow-y-auto flex-grow bg-[#0d1117]">
+<div class="space-y-1">
+<p><span class="text-purple-400">import</span> <span class="text-blue-300">architect_ai</span> <span class="text-purple-400">as</span> <span class="text-blue-300">core</span></p>
+<p><span class="text-purple-400">import</span> <span class="text-blue-300">pandas</span> <span class="text-purple-400">as</span> <span class="text-blue-300">pd</span></p>
+<p class="text-slate-600 mt-4"># Инициализация параметров объекта</p>
+<p><span class="text-blue-200">property_data</span> = {</p>
+<p class="pl-6"><span class="text-green-300">"lat"</span>: <span class="text-orange-300">55.751244</span>,</p>
+<p class="pl-6"><span class="text-green-300">"lon"</span>: <span class="text-orange-300">37.618423</span>,</p>
+<p class="pl-6"><span class="text-green-300">"area"</span>: <span class="text-orange-300">75.5</span>,</p>
+<p class="pl-6"><span class="text-green-300">"rooms"</span>: <span class="text-orange-300">2</span>,</p>
+<p class="pl-6"><span class="text-green-300">"district_premium"</span>: <span class="text-orange-300">True</span></p>
+<p>}</p>
+<p class="text-slate-600 mt-4"># Запуск предиктивного ядра</p>
+<p><span class="text-blue-200">model</span> = <span class="text-blue-300">core</span>.PredictiveEngine(version=<span class="text-green-300">"PRO_2024"</span>)</p>
+<p><span class="text-blue-200">prediction</span> = <span class="text-blue-200">model</span>.calculate_price(<span class="text-blue-200">property_data</span>)</p>
+<p class="mt-4"><span class="text-purple-400">print</span>(<span class="text-green-300">f"Estimated Value: {prediction.value} RUB"</span>)</p>
+<p><span class="text-purple-400">print</span>(<span class="text-green-300">f"Confidence Level: {prediction.confidence}%"</span>)</p>
+<p class="text-slate-600 mt-6">// Ожидание ввода...</p>
+<div class="inline-block w-2 h-4 bg-primary animate-pulse ml-1"></div>
+</div>
+</div>
+<!-- IDE Footer / Status Bar -->
+<div class="bg-[#161b22] px-6 py-2 flex items-center justify-between text-[10px] text-slate-500 border-t border-white/5">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary/50"></span> Python 3.11</span>
+<span>UTF-8</span>
+</div>
+<div class="flex items-center gap-4">
+<span>Spaces: 4</span>
+<span>Ln 14, Col 22</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Analytical Bento Preview -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-2 bg-surface-container-high rounded-3xl p-6 relative overflow-hidden group">
+<div class="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="A professional stock market data visualization showing complex line charts and financial indicators in a dark, high-tech interface style. The primary colors are electric blue and slate grey, mirroring a sophisticated AI-driven trading environment. Subtle light glows emanate from the trend lines, creating a sense of dynamic energy and data precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4BVSpvOSJhuMX6bW_ON0eN7MN8XA-E7cMvjPYX883fZDzhiTu-xOO8OKt-hRRIaGNq9zCR8X8eyVOifijqxLGX9F3XbITnGBfKhfyz2HY9zcylv4M5Tw_j14ZeTxjLJVZ9rWHHHPGyZochG0pW1i6mlA4s7rgzy-_E9YZZQ9Ey_iyAABrzFIJofl2FRiaYmFC-kSDLtFaR3hwBHLWN9_e71JhDEiWKwhkHa2b07yN6ZA227B1Qn9hCFXK1OdrBde6bnFa3oBGjbQ"/>
+</div>
+<div class="relative z-10">
+<h3 class="text-xl font-bold font-headline mb-1">Рыночные тренды</h3>
+<p class="text-sm text-slate-400">Динамика цен в выбранном районе за 12 месяцев.</p>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-3xl p-6 flex flex-col justify-between border border-white/5">
+<span class="material-symbols-outlined text-primary text-3xl">bubble_chart</span>
+<div>
+<h4 class="text-2xl font-black font-headline text-on-surface">12.5%</h4>
+<p class="text-xs text-slate-500 uppercase tracking-tighter">Рост доходности</p>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-3xl p-6 flex flex-col justify-between border border-white/5">
+<span class="material-symbols-outlined text-secondary text-3xl">hub</span>
+<div>
+<h4 class="text-2xl font-black font-headline text-on-surface">43</h4>
+<p class="text-xs text-slate-500 uppercase tracking-tighter">Смежных факторов</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 md:hidden bg-[#0a0e14]/90 backdrop-blur-lg rounded-t-3xl z-50 border-t border-white/10 shadow-[0_-8px_30px_rgb(0,0,0,0.12)]">
+<div class="flex flex-col items-center justify-center text-slate-500 p-2">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Главная</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#c3f5ff] bg-[#c3f5ff]/10 rounded-xl p-2">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Прогноз</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 p-2">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Аналитика</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 p-2">
+<span class="material-symbols-outlined">info</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">О нас</span>
+</div>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 mt-20 bg-[#0a0e14] border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="max-w-md">
+<div class="text-lg font-bold text-[#c3f5ff] mb-4 font-headline tracking-tighter">Алгоритмический Архитектор</div>
+<p class="font-['Inter'] text-sm text-slate-500 leading-relaxed">© 2024 Алгоритмический Архитектор. Искусственный интеллект для недвижимости. Система анализирует тысячи параметров для обеспечения максимальной точности инвестиций.</p>
+</div>
+<div class="grid grid-cols-2 gap-12">
+<div class="space-y-4">
+<div class="text-on-surface font-bold text-sm uppercase tracking-wider">Продукт</div>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-white transition-colors" href="#">API для бизнеса</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Методология</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Обновления</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<div class="text-on-surface font-bold text-sm uppercase tracking-wider">Право</div>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-white transition-colors" href="#">Конфиденциальность</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Условия использования</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Бэкенд на том же сайте
+const API_URL = "/api/predict";
+document.addEventListener('DOMContentLoaded',()=>{
+  const slider=document.querySelector('input[type="range"]');
+  const areaLabel=slider.closest('.space-y-4').querySelector('span.text-primary');
+  slider.addEventListener('input',()=>{areaLabel.textContent=slider.value;});
+  const roomBtns=[...document.querySelectorAll('.grid-cols-5 button')];
+  let rooms=2;
+  const on='py-3 rounded-xl bg-primary/20 text-primary border border-primary/30 font-bold';
+  const off='py-3 rounded-xl bg-surface-container-lowest text-slate-400 hover:bg-surface-container-high transition-colors font-bold';
+  roomBtns.forEach(b=>b.addEventListener('click',()=>{
+    roomBtns.forEach(x=>x.className=off); b.className=on;
+    const t=b.textContent.trim(); rooms=t==='С'?1:parseInt(t);
+  }));
+  const calc=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Рассчитать'));
+  calc.addEventListener('click',async()=>{
+    try{
+      const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({area:parseFloat(slider.value),rooms})});
+      const d=await r.json();
+      alert('Прогнозируемая цена: ₸'+d.predicted_price_kzt.toLocaleString('ru-RU'));
+    }catch(e){alert('Не удалось связаться с сервером: '+e.message);}
+  });
+});
+</script>
+</body></html>

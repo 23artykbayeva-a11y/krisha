@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Алгоритмический Архитектор | ИИ-прогноз недвижимости</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#adcbda",
+                        "tertiary": "#d6f1ff",
+                        "on-error": "#690005",
+                        "tertiary-container": "#b7d5e5",
+                        "surface-dim": "#10141a",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface-container-highest": "#31353c",
+                        "surface-container-low": "#181c22",
+                        "on-tertiary-fixed-variant": "#2e4b57",
+                        "surface-container-high": "#262a31",
+                        "on-primary-fixed": "#001f24",
+                        "on-tertiary": "#163440",
+                        "secondary-container": "#343d96",
+                        "outline": "#849396",
+                        "on-background": "#dfe2eb",
+                        "on-tertiary-container": "#405d6a",
+                        "on-surface-variant": "#bac9cc",
+                        "on-tertiary-fixed": "#001f2a",
+                        "on-surface": "#dfe2eb",
+                        "primary-fixed-dim": "#00daf3",
+                        "background": "#10141a",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "inverse-surface": "#dfe2eb",
+                        "inverse-primary": "#006875",
+                        "tertiary-fixed": "#c9e7f7",
+                        "surface-container-lowest": "#0a0e14",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "surface-container": "#1c2026",
+                        "error-container": "#93000a",
+                        "primary": "#c3f5ff",
+                        "inverse-on-surface": "#2d3137",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#1b247f",
+                        "surface-bright": "#353940",
+                        "primary-container": "#00e5ff",
+                        "secondary": "#bdc2ff",
+                        "on-primary-container": "#00626e",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#31353c",
+                        "on-secondary-fixed": "#000767",
+                        "surface": "#10141a",
+                        "on-secondary-container": "#a8afff",
+                        "surface-tint": "#00daf3",
+                        "outline-variant": "#3b494c",
+                        "secondary-fixed": "#e0e0ff",
+                        "on-primary": "#00363d",
+                        "primary-fixed": "#9cf0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "display": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(49, 53, 60, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 30px rgba(0, 218, 243, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#10141a]/80 backdrop-blur-xl">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#c3f5ff] text-2xl" data-icon="insights">insights</span>
+<span class="text-xl font-bold tracking-tighter text-[#c3f5ff] font-['Manrope']">Алгоритмический Архитектор</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-['Manrope']">
+<a class="text-[#c3f5ff] font-semibold border-b-2 border-[#c3f5ff] pb-1 transition-all" href="#">Главная</a>
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300" href="#">Прогноз</a>
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300" href="#">Аналитика</a>
+<a class="text-slate-400 font-medium hover:text-[#c3f5ff] transition-colors duration-300" href="#">О нас</a>
+</nav>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed px-6 py-2 rounded-full font-semibold font-headline transition-transform active:scale-95">
+                Запустить ИИ
+            </button>
+</div>
+</header>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 mb-32 relative">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 z-10">
+<h1 class="font-display text-6xl md:text-8xl font-extrabold tracking-tighter leading-[0.9] text-on-surface mb-8">
+                        Будущее <span class="text-primary italic">рынка</span> в одном алгоритме.
+                    </h1>
+<p class="text-xl text-slate-400 max-w-xl mb-10 leading-relaxed">
+                        Мы объединили глубокое обучение с глобальными потоками данных, чтобы предоставить вам архитектуру предсказания стоимости недвижимости с точностью до 98.4%.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-lg flex items-center gap-3 hover:brightness-110 transition-all shadow-lg shadow-primary/10">
+                            Анализировать объект <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="bg-surface-container-high text-on-surface px-8 py-4 rounded-full font-bold text-lg border border-outline-variant/10 hover:bg-surface-container-highest transition-all">
+                            Смотреть тренды
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="glass p-8 rounded-[2.5rem] border border-white/5 relative overflow-hidden group">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 blur-[100px] rounded-full"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-12">
+<div>
+<p class="text-slate-500 font-label text-xs uppercase tracking-widest mb-1">Прогноз на 2025</p>
+<h3 class="text-3xl font-display font-bold text-primary tracking-tight">ЖК "Призма"</h3>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-lg text-sm font-bold">+12.4%</span>
+</div>
+<!-- Mock Visualization -->
+<div class="h-48 flex items-end gap-2 mb-8">
+<div class="w-full bg-surface-container-low rounded-t-lg transition-all group-hover:bg-primary/20" style="height: 40%"></div>
+<div class="w-full bg-surface-container-low rounded-t-lg transition-all group-hover:bg-primary/40" style="height: 55%"></div>
+<div class="w-full bg-surface-container-low rounded-t-lg transition-all group-hover:bg-primary/30" style="height: 45%"></div>
+<div class="w-full bg-surface-container-low rounded-t-lg transition-all group-hover:bg-primary/60" style="height: 70%"></div>
+<div class="w-full bg-primary rounded-t-lg shadow-[0_0_20px_rgba(0,218,243,0.3)]" style="height: 95%"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-2xl">
+<p class="text-xs text-slate-500 mb-1">Риск-фактор</p>
+<p class="font-bold text-on-surface">Низкий (1.2)</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl">
+<p class="text-xs text-slate-500 mb-1">Ликвидность</p>
+<p class="font-bold text-on-surface">Высокая</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Abstract Background Element -->
+<div class="absolute top-0 right-0 -z-10 opacity-20 pointer-events-none">
+<img alt="Neural Network Nodes" class="w-[800px] grayscale" data-alt="Abstract neural network visualization with interconnected nodes and glowing filaments in a dark technological space. The style is cinematic, using deep slate and electric blue highlights to create a sense of advanced artificial intelligence architecture. Lighting is moody and focused on the center of the network." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZlxzMyhmp0sWcCtkpc_HKkRMSIKhwqswHXgK7HBRcHh_YKLSimRyG5Nlh-5-ReVgHFCSHtGHAQKY81G7DYsnbQ8oEyn-rg6s4gq3bbIEqn3bNMggCH9snTwV1-56sH4DDvAM_UvWHEPTmrk8PUSDre3r3tK23XBgElqdpvevgc-rA_OZZHf8IKjvsngSRk4YO_loM9iDGTULn0j60vjsonsjTFw43lOO-1aaNOx8mmKabFNPOkPjsfveUF354KZN5484W3Gbqpo4"/>
+</div>
+</section>
+<!-- Bento Feature Grid -->
+<section class="max-w-7xl mx-auto px-6 py-24">
+<div class="mb-16">
+<h2 class="font-display text-4xl font-bold tracking-tight mb-4">Технологический стек</h2>
+<div class="h-1 w-24 bg-primary rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Deep Learning -->
+<div class="md:col-span-2 bg-surface-container-low p-10 rounded-[2rem] flex flex-col justify-between group hover:bg-surface-container transition-all">
+<div>
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="neurology">neurology</span>
+</div>
+<h3 class="text-3xl font-display font-bold mb-4">Глубокое обучение</h3>
+<p class="text-slate-400 text-lg max-w-md">Наши нейросети обучаются на 15-летней истории транзакций, учитывая макроэкономические сдвиги и локальные градостроительные планы.</p>
+</div>
+<div class="mt-12 flex items-center gap-4 text-primary font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                        Узнать подробнее <span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Card 2: Privacy -->
+<div class="bg-surface-container-high p-10 rounded-[2rem] border border-outline-variant/5">
+<div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="shield_lock">shield_lock</span>
+</div>
+<h3 class="text-2xl font-display font-bold mb-4">Конфиденциальность</h3>
+<p class="text-slate-400">Сквозное шифрование и локальная обработка данных гарантируют, что ваши инвестиционные стратегии останутся только вашими.</p>
+</div>
+<!-- Card 3: Real-time -->
+<div class="bg-surface-container-highest p-10 rounded-[2rem] flex flex-col items-center text-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-5xl mb-6" data-icon="query_stats">query_stats</span>
+<h3 class="text-2xl font-display font-bold mb-2">Real-time Аналитика</h3>
+<p class="text-slate-400">Обновление данных каждую секунду. Никаких задержек.</p>
+</div>
+</div>
+<!-- Card 4: Global Coverage -->
+<div class="md:col-span-2 bg-surface-container-lowest p-1 rounded-[2rem]">
+<div class="w-full h-full bg-surface-container-low rounded-[1.8rem] overflow-hidden flex flex-col md:flex-row">
+<div class="p-10 md:w-1/2">
+<h3 class="text-2xl font-display font-bold mb-4">Глобальный охват</h3>
+<p class="text-slate-400 mb-8">Мы мониторим более 500 мегаполисов по всему миру, объединяя локальную экспертизу с глобальными трендами.</p>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-sm font-label uppercase tracking-widest text-slate-300">Северная Америка</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-sm font-label uppercase tracking-widest text-slate-300">Евросоюз &amp; СНГ</span>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 h-64 md:h-auto relative">
+<img alt="Global Connectivity Map" class="w-full h-full object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-700" data-alt="A high-definition satellite-style view of the earth at night, showing glowing city lights and data networks connecting global financial hubs. The image uses a cool color palette of deep navy, slate, and electric blue. The atmosphere is futuristic, clean, and highly technological, emphasizing global connectivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA4kGAnfmfER7N8GRDJdU7Ws_p55V0NIPBTVRbsxCrtP3JAGld0zcHxf5QfbRJ2nKdaYzUrPOLvRji2az5o3HT5lulB_8PzyxYkcULjl9r4dzYk9QOtcLIYkRRqVez6o3hYvyv8NcWfgWa8qK0uTudqOuP59NKw0iuL6N8le_5tDp7RQe06_o-X8IefZafngBn3xd4pZtOZzWKe4gHngSOVlJH2kBuwhbk4L63pyyv3Q15sgtX-0jok6HaB3k9CAD7Y50YzpMuVwg"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="max-w-7xl mx-auto px-6 py-32 bg-surface-container-lowest rounded-[4rem]">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+<div>
+<p class="font-display text-5xl font-extrabold text-primary mb-2 tracking-tighter">$4.2B</p>
+<p class="text-slate-500 font-label text-sm uppercase tracking-widest">Активов под анализом</p>
+</div>
+<div>
+<p class="font-display text-5xl font-extrabold text-on-surface mb-2 tracking-tighter">98.4%</p>
+<p class="text-slate-500 font-label text-sm uppercase tracking-widest">Точность прогноза</p>
+</div>
+<div>
+<p class="font-display text-5xl font-extrabold text-on-surface mb-2 tracking-tighter">120k+</p>
+<p class="text-slate-500 font-label text-sm uppercase tracking-widest">Ежедневных запросов</p>
+</div>
+<div>
+<p class="font-display text-5xl font-extrabold text-primary mb-2 tracking-tighter">15ms</p>
+<p class="text-slate-500 font-label text-sm uppercase tracking-widest">Скорость отклика ИИ</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0a0e14] w-full py-12 px-6 mt-20 border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start">
+<div class="mb-8 md:mb-0">
+<div class="text-lg font-bold text-[#c3f5ff] mb-4 font-headline tracking-tighter">Алгоритмический Архитектор</div>
+<p class="max-w-xs text-sm text-slate-500 leading-relaxed font-body">
+                    Революционный инструмент прогнозирования цен на недвижимость с использованием квантовых алгоритмов и нейронных сетей последнего поколения.
+                </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="flex flex-col gap-4">
+<span class="text-on-surface font-bold text-sm uppercase tracking-widest">Продукт</span>
+<a class="text-slate-500 text-sm hover:text-white transition-colors" href="#">Возможности</a>
+<a class="text-slate-500 text-sm hover:text-white transition-colors" href="#">Кейсы</a>
+<a class="text-slate-500 text-sm hover:text-white transition-colors" href="#">Цены</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-on-surface font-bold text-sm uppercase tracking-widest">Компания</span>
+<a class="text-slate-500 text-sm hover:text-white transition-colors" href="#">О нас</a>
+<a class="text-slate-500 text-sm hover:text-white transition-colors" href="#">Блог</a>
+<a class="text-slate-500 text-sm hover:text-white transition-colors" href="#">Карьера</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="text-on-surface font-bold text-sm uppercase tracking-widest">Право</span>
+<a class="text-[#c3f5ff] text-sm hover:text-white transition-colors" href="#">Конфиденциальность</a>
+<a class="text-[#c3f5ff] text-sm hover:text-white transition-colors" href="#">Условия использования</a>
+<a class="text-[#c3f5ff] text-sm hover:text-white transition-colors" href="#">API для бизнеса</a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between gap-4">
+<p class="text-slate-500 text-sm">© 2024 Алгоритмический Архитектор. Искусственный интеллект для недвижимости.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors cursor-pointer" data-icon="language">language</span>
+<span class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors cursor-pointer" data-icon="share">share</span>
+</div>
+</div>
+</footer>
+<!-- Suppressed Nav for Desktop but defined for responsiveness -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-[#0a0e14]/90 backdrop-blur-lg rounded-t-3xl z-50 border-t border-white/10 shadow-[0_-8px_30px_rgb(0,0,0,0.12)]">
+<div class="flex flex-col items-center justify-center text-[#c3f5ff] bg-[#c3f5ff]/10 rounded-xl p-2">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Главная</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 p-2">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Прогноз</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 p-2">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Аналитика</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 p-2">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">О нас</span>
+</div>
+</nav>
+</body></html>
